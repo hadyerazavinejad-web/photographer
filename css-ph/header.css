@@ -1,0 +1,338 @@
+/* ================= HEADER STYLE ================= */
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 25px 0;
+    background: transparent;
+}
+
+.header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* لوگو */
+.header__logo a {
+    font-family: var(--font-main);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--white); 
+    text-decoration: none;
+    letter-spacing: 1px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1;
+    transition: all .3s ease;
+}
+
+/* فقط دسکتاپ سفید */
+@media (min-width: 992px) {
+    .header__logo a {
+        color: white;
+    }
+}
+
+.header__logo a:hover {
+    text-shadow:
+        0 0 6px rgba(120,180,255,.6),
+        0 0 12px rgba(120,180,255,.5),
+        0 0 18px rgba(120,180,255,.4);
+}
+
+.logo-sub {
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 700;
+}
+
+/* منوی ناوبری */
+.header__nav {
+    display: block;
+}
+
+.header__menu {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+.header__link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    text-decoration: none;
+    padding: 5px 0;
+    position: relative;
+    transition: color .3s ease;
+}
+
+/* هاور لینک: خود متن آبی شود */
+.header__link:hover {
+    color: var(--primary-color);
+}
+
+/* خط آبی زیر لینک */
+.header__link::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -3px;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #6bb6ff, #a8d8ff);
+    box-shadow: 0 0 6px rgba(120,180,255,.6);
+    transition: width .3s ease;
+}
+
+.header__link:hover::after {
+    width: 100%;
+}
+
+/* همبرگر */
+.header__toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--primary-dark);
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+}
+
+.header__link::after{
+    content:'';
+    position:absolute;
+    right:0;
+    bottom:0;
+    width:0%;
+    height:2px;
+    background:linear-gradient(90deg,#6bb6ff,#a8d8ff);
+box-shadow:0 0 6px rgba(120,180,255,.6);
+
+}
+
+.header__link:hover::after{
+    width:100%;
+}
+/* ================= RESPONSIVE ADJUSTMENTS (200px to 700px) ================= */
+@media (max-width: 700px) and (min-width: 200px) {
+    
+    /* ۱. تنظیم هدر برای موبایل (همبرگر چپ، لوگو راست) */
+    .header {
+        position: relative !important; /* از حالت روی عکس خارج شود */
+        background-color: #ffffff !important; /* پس‌زمینه سفید برای خوانایی */
+        padding: 15px 0 !important;
+    }
+
+    .header__container {
+        flex-direction: row !important;
+        justify-content: space-between !important;
+    }
+
+    .header__toggle {
+        display: block !important; /* نمایش همبرگر */
+        order: 1 !important; /* سمت چپ */
+    }
+
+    .header__logo {
+        order: 2 !important; /* سمت راست */
+    }
+    
+    .header__logo a {
+        color: var(--primary-dark) !important; /* در موبایل لوگو تیره باشد تا دیده شود */
+        align-items: flex-start !important;
+    }
+
+    .header__nav {
+        display: none !important; /* مخفی کردن منوی دسکتاپ */
+    }
+
+    /* ۲. تنظیم هیرو: عکس بالا، متن پایین */
+    .hero {
+        display: flex !important;
+        flex-direction: column !important; /* چیدمان عمودی */
+        height: auto !important; /* ارتفاع خودکار بر اساس محتوا */
+        padding: 0 !important;
+        background-color: #f0f5fa !important; /* رنگ ملایم کارت */
+        border-bottom-left-radius: 40px !important;
+        border-bottom-right-radius: 40px !important;
+        overflow: hidden !important;
+    }
+
+    /* عکس هیرو در موبایل */
+    .hero__image-mobile {
+        display: block !important;
+        width: 100% !important;
+        height: 350px !important; /* ارتفاع ثابت برای عکس در موبایل */
+        object-fit: cover !important;
+        order: 1 !important; /* اول عکس بیاید */
+    }
+
+    /* محفظه متن و دکمه‌ها (آمده به زیر عکس) */
+    .hero__content {
+        order: 2 !important; /* بعد از عکس بیاید */
+        width: 100% !important;
+        padding: 30px 20px !important;
+        text-align: center !important;
+        position: static !important; /* خروج از حالت absolute دسکتاپ */
+        margin: 0 !important;
+    }
+
+    /* ۳. استایل متن‌ها و دکمه‌ها در کارت پایین */
+    .hero__content h1 {
+        font-size: 2rem !important;
+        color: var(--primary-dark) !important;
+        margin-bottom: 10px !important;
+    }
+
+    .hero__content p {
+        font-size: 0.95rem !important;
+        line-height: 1.6 !important;
+        color: #555 !important;
+        margin-bottom: 25px !important;
+    }
+
+    .hero__actions {
+        display: flex !important;
+        flex-direction: column !important; /* دکمه‌ها زیر هم */
+        gap: 12px !important;
+        width: 100% !important;
+        align-items: center !important;
+    }
+
+    .btn {
+        width: 90% !important; /* دکمه‌ها عریض‌تر در موبایل */
+        padding: 12px 0 !important;
+        border-radius: 12px !important;
+    }
+}
+@media (max-width: 992px) {
+    .header {
+        position: relative !important;
+        background-color: #ffffff !important;
+        width: 100% !important;
+    }
+
+    .header__container {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding: 12px 20px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    .header__toggle {
+        display: block !important;
+        order: 1 !important;
+        flex: 0 0 auto !important;
+    }
+
+    .header__logo {
+        order: 2 !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+    }
+
+    .header__logo a {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        white-space: nowrap !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    
+}
+@media (max-width: 992px) {
+    .header {
+        position: relative !important;
+        background: #ffffff !important;
+        padding: 12px 0 !important;
+    }
+
+    .header__container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+    }
+
+    .header__toggle {
+        display: block !important;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: #1f2937;
+        z-index: 1100;
+    }
+
+    .header__logo a {
+        color: #1f2937 !important;
+    }
+
+    .header__nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 82%;
+        max-width: 320px;
+        height: 100vh;
+        background: #ffffff;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.12);
+        padding: 90px 24px 24px;
+        z-index: 1050;
+
+        display: block !important;
+        transform: translateX(100%);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition: all 0.35s ease;
+    }
+
+    .header__nav.active {
+        transform: translateX(0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .header__menu {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .header__link {
+        display: block;
+        color: #1f2937;
+        font-size: 18px;
+        font-weight: 700;
+        padding: 10px 0;
+        border-bottom: 1px solid #e5edf5;
+    }
+}
+

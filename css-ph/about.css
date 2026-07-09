@@ -1,0 +1,256 @@
+.about {
+    position: relative;
+    padding: 80px 0;
+    background: linear-gradient(180deg, #f8f4ee 0%, #f5f8fc 100%);
+    overflow: hidden;
+}
+
+.about::before,
+.about::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(67, 103, 150, 0.08);
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+.about::before {
+    top: -80px;
+    right: -100px;
+}
+
+.about::after {
+    bottom: -90px;
+    left: -120px;
+}
+
+.about__container {
+     width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr; 
+    gap: 60px; /* فاصله را کمی بیشتر کردم که شیک‌تر شود */
+    align-items: center;
+}
+
+.about__content {
+    position: relative;
+    z-index: 1;
+     order: 1;
+}
+
+.about__tag {
+    margin-bottom: 14px;
+}
+
+.about__title {
+    margin: 0 0 18px;
+    font-size: 2rem;
+    line-height: 1.5;
+    color: #1f3f66;
+    font-weight: 800;
+}
+
+.about__text {
+    margin: 0;
+    max-width: 560px;
+    font-size: 1rem;
+    line-height: 2.2;
+    color: #4d5c72;
+    text-align: justify;
+}
+
+.about__signature {
+    margin: 18px 0 0;
+    font-family: cursive;
+    font-size: 1.2rem;
+    color: #6f88a8;
+}
+
+.about__icons {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.about__icon-card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(82, 108, 145, 0.12);
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(31, 63, 102, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about__icon-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(31, 63, 102, 0.1);
+}
+
+.about__icon-box {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 10px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: #eef4fb;
+    color: #2b4f7a;
+}
+
+.about__icon-box svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+}
+
+.about__icon-card span {
+    display: block;
+    font-size: 0.95rem;
+    color: #2e3f55;
+    font-weight: 600;
+}
+
+.about__media {
+    position: relative;
+    z-index: 1;
+}
+
+   .about__image-wrap {
+    position: relative;
+    border-radius: 40px 150px 40px 40px; 
+    overflow: hidden;
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.05);
+}
+
+
+
+.about__image {
+    width: 100%;
+    display: block;
+    aspect-ratio: 4 / 4.2;
+    object-fit: cover;
+    object-position: center;
+
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 992px) {
+    .about {
+        padding: 64px 0;
+    }
+
+    .about__container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .about__content {
+        order: 2;
+        text-align: center;
+    }
+
+    .about__text {
+        max-width: 100%;
+        text-align: center;
+        margin-inline: auto;
+    }
+
+    .about__icons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .about__media {
+        order: 1;
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    .about__title {
+        font-size: 1.8rem;
+    }
+}
+
+/* ===== Mobile large ===== */
+@media (max-width: 768px) {
+    .about {
+        padding: 56px 0;
+    }
+
+    .about__container {
+        width: min(100% - 24px, 100%);
+        gap: 22px;
+    }
+
+    .about__title {
+        font-size: 1.55rem;
+    }
+
+    .about__text {
+        font-size: 0.95rem;
+        line-height: 2.1;
+    }
+
+    .about__icons {
+        grid-template-columns: 1fr;
+    }
+
+    .about__icon-card {
+        padding: 16px 14px;
+    }
+
+    .about__image {
+        aspect-ratio: 16 / 12;
+    }
+}
+
+/* ===== Mobile small ===== */
+@media (max-width: 480px) {
+    .about {
+        padding: 48px 0;
+    }
+
+    .about__container {
+        width: min(100% - 18px, 100%);
+    }
+
+    .about__title {
+        font-size: 1.35rem;
+        line-height: 1.8;
+    }
+
+    .about__text {
+        font-size: 0.92rem;
+        line-height: 2.05;
+    }
+
+    .about__signature {
+        font-size: 1.05rem;
+    }
+
+    .about__icon-card {
+        border-radius: 16px;
+        padding: 14px 12px;
+    }
+
+    .about__icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+    }
+
+    .about__icon-box svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .about__icon-card span {
+        font-size: 0.9rem;
+    }
+}

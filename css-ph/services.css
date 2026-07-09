@@ -1,0 +1,103 @@
+.services {
+     padding: 90px 0;
+    background: #eef5fb;
+}
+
+.services__container {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.services__header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+
+.services__title{
+    font-size:2rem;
+    color:#1f3f66;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 14px;
+}
+
+
+/* GRID */
+.services__grid {
+     display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* CARD */
+
+
+.services__card {
+    background: #ffffff;
+    padding:30px 20px;
+    border-radius: 20px;
+    border: 2px solid rgba(31, 63, 102, 0.08);
+    transition: all 0.35s ease;
+    text-align: center;
+}
+
+.services__card:hover {
+    transform: translateY(-8px);
+    border-color: #1f3f66;
+    box-shadow: 0 20px 40px rgba(31, 63, 102, 0.08);
+}
+
+
+
+
+
+
+/* Hover */
+.services__card:hover {
+    transform: translateY(-10px);
+    border-color: #1f3f66;
+    box-shadow: 0 20px 40px rgba(31, 63, 102, 0.1);
+}
+
+/* ICON BOX (اصلاح شده) */
+.services__card-icon-box {
+    width: 55px;
+    height: 55px;
+    background: #eef4fb;
+    margin: 0 auto 20px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: #1f3f66;
+}
+
+.services__card-icon-box svg {
+    width: 32px;
+    height: 32px;
+    fill: currentColor;
+}
+
+/* TEXT */
+.services__card-title {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    color: #1f3f66;
+}
+
+.services__card-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #4d5c72;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .services {
+        padding: 50px 0;
+    }
+
+    .services__grid {
+        grid-template-columns: 1fr;
+    }
+}

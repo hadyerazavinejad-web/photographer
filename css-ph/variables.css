@@ -1,0 +1,13 @@
+:root {
+    --primary-color: #2b5a8f;
+    --primary-dark: #1e3f66;
+    --primary-light: #f0f5fa;
+    --accent-color: #d4af37;
+    --text-dark: #2d3748;
+    --text-muted: #718096;
+    --bg-light: #fcfdfe;
+    --white: #ffffff;
+    --font-main: 'Vazirmatn', sans-serif;
+    --shadow-sm: 0 2px 8px rgba(43, 90, 143, 0.05);
+    --shadow-md: 0 10px 30px rgba(43, 90, 143, 0.08);
+}

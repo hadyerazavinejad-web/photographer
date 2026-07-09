@@ -1,0 +1,174 @@
+
+/* ================= HERO STYLE (DESKTOP) ================= */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+
+    background-image: 
+        linear-gradient(
+            to right,
+            rgba(255,255,255,0) 45%,
+            rgba(255,255,255,0.55) 70%,
+            rgba(255,255,255,0.75) 90%
+        ),
+        url('/images-ph/hero.png');
+
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+}
+
+
+.hero__container {
+     width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero__content {
+     max-width: 520px;
+    text-align: right;
+    margin-left: auto; 
+}
+
+
+/* تایپوگرافی زیبا و بزرگ هیرو */
+.hero__title {
+    font-size: 3.8rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero__title-sub {
+    display: block;
+    font-size: 3.2rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    margin-top: 5px;
+}
+
+.hero__description {
+    font-size: 1.15rem;
+    color: var(--text-dark);
+    line-height: 1.9;
+    margin-bottom: 35px;
+    font-weight: 400;
+}
+
+/* دکمه‌ها */
+.hero__actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start;
+    flex-direction: row-reverse; /* برای اینکه دکمه سرمه‌ای سمت راست و دکمه تلفن سمت چپ قرار گیرد */
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn--primary {
+    background-color: var(--primary-dark);
+    color: var(--white);
+    border: 1px solid var(--primary-dark);
+}
+
+.btn--primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(30, 63, 102, 0.2);
+}
+
+.btn--outline {
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 1px solid rgba(43, 90, 143, 0.3);
+}
+
+.btn--outline:hover {
+    background-color: rgba(43, 90, 143, 0.05);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.btn__icon {
+    width: 18px;
+    height: 18px;
+}
+.hero__image-mobile {
+    display: none;
+}
+@media (max-width: 992px) {
+    .hero {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #f0f5fa !important;
+        background-image: none !important;
+        overflow: hidden !important;
+        border-bottom-left-radius: 40px !important;
+        border-bottom-right-radius: 40px !important;
+    }
+
+    .hero__image-mobile {
+        display: block !important;
+        width: 100% !important;
+        height: 320px !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+        flex: 0 0 auto !important;
+    }
+
+    .hero__container {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .hero__content {
+        position: static !important;
+        width: 100% !important;
+        max-width: none !important;
+        padding: 28px 20px 36px !important;
+        text-align: center !important;
+        background: #f0f5fa !important;
+        box-sizing: border-box !important;
+    }
+
+    .hero__actions {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        align-items: center !important;
+    }
+
+    .hero__actions .btn {
+        width: 85% !important;
+        max-width: 320px !important;
+    }
+}

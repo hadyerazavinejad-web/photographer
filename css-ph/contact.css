@@ -1,0 +1,224 @@
+.contact {
+    padding: 100px 0;
+    background:
+        radial-gradient(circle at top right, rgba(43, 90, 143, 0.08), transparent 35%),
+        linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.contact__container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.contact__content {
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contact__tag {
+    margin-bottom: 14px;
+}
+
+.contact__title {
+    margin: 0;
+    color: var(--text-dark, #2d3748);
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 900;
+    line-height: 1.45;
+}
+
+.contact__description {
+    max-width: 680px;
+    margin: 18px auto 0;
+    color: var(--text-muted, #718096);
+    font-size: 16px;
+    line-height: 2;
+}
+
+.contact__cards {
+    /* display: grid; */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 46px;
+}
+
+.contact__cards--two {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: stretch;
+}
+
+.contact__phone-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact__card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    text-align: right;
+    background: #ffffff;
+    border: 1px solid rgba(43, 90, 143, 0.1);
+    border-radius: 22px;
+    box-shadow: 0 14px 35px rgba(43, 90, 143, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.contact__card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 45px rgba(43, 90, 143, 0.14);
+}
+
+.contact__icon {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: rgba(43, 90, 143, 0.09);
+    font-size: 24px;
+}
+
+.contact__text h3 {
+    margin: 0 0 8px;
+    color: var(--text-dark, #2d3748);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.contact__text p {
+    margin: 0;
+    color: var(--text-muted, #718096);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.contact__actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 42px;
+    flex-wrap: wrap;
+}
+
+.contact__btn {
+    min-width: 150px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.contact__btn--primary {
+    color: #ffffff;
+    background: var(--primary-color, #2b5a8f);
+    box-shadow: 0 12px 28px rgba(43, 90, 143, 0.25);
+}
+
+.contact__btn--outline {
+    color: var(--primary-color, #2b5a8f);
+    background: #ffffff;
+    border: 1px solid rgba(43, 90, 143, 0.22);
+}
+
+.contact__btn:hover {
+    transform: translateY(-4px);
+}
+
+.contact__socials {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.contact__social {
+    min-width: 0;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--primary-color, #2b5a8f);
+    background: #ffffff;
+    border: 1px solid rgba(43, 90, 143, 0.18);
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.contact__social:hover {
+    transform: translateY(-3px);
+    background: var(--primary-color, #2b5a8f);
+    color: #ffffff;
+}
+
+/* دسکتاپ‌های بزرگ: شبکه‌های اجتماعی کنار شماره تماس، دوتا-دوتا زیر هم */
+@media (min-width: 1024px) {
+    .contact__phone-group {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .contact__phone-group .contact__card {
+        flex: 1 1 auto;
+    }
+
+    .contact__socials {
+        flex: 0 0 auto;
+        width: 190px;
+    }
+}
+
+@media (max-width: 900px) {
+    .contact {
+        padding: 80px 0;
+    }
+
+    .contact__cards,
+    .contact__cards--two {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin-inline: auto;
+        margin-top: 36px;
+    }
+}
+
+@media (max-width: 520px) {
+    .contact__container {
+        width: min(100% - 28px, 1120px);
+    }
+
+    .contact__card {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .contact__actions {
+        flex-direction: column;
+    }
+
+    .contact__btn {
+        width: 100%;
+    }
+
+    .contact__social {
+        min-width: 74px;
+        font-size: 12px;
+    }
+}
